@@ -1,0 +1,564 @@
+:root {
+  --primary: #6bbf8e;
+  --primary-dark: #4da876;
+  --bg: #f4f7f6;
+  --card: #ffffff;
+  --text: #2e2e2e;
+  --accent: #000000;
+}
+
+body.dark {
+  --bg: #1e1e1e;
+  --card: #2a2a2a;
+  --text: #f2f2f2;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition: 0.3s;
+}
+
+header {
+  background: #dcf2ff;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: bold;
+}
+
+nav {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+nav button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.mini-menu {
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+  padding: 15px;
+  background: #f7f7f7;
+}
+
+.mini-menu::-webkit-scrollbar {
+  display: none;
+}
+
+.mini-item {
+  min-width: 100px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.mini-item img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  background: #dbeaf3;
+  border-radius: 50%;
+  border: 3px solid #cfd8df;
+}
+
+.mini-item span {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.85rem;
+}
+
+.menu-btn {
+  display: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.cart {
+  cursor: pointer;
+  position: relative;
+}
+
+.cart span {
+  background: var(--primary);
+  color: white;
+  border-radius: 50%;
+  padding: 2px 7px;
+  font-size: 0.8rem;
+  position: absolute;
+  top: -8px;
+  right: -10px;
+}
+
+section {
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.hero {
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 2.3rem;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  margin: 0 0 20px;
+}
+
+.hero button {
+  background: var(--primary);
+  border: none;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 15px;
+}
+
+.price {
+  font-weight: bold;
+  margin: 8px 0;
+}
+
+.card button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  background: var(--primary);
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 50px;
+  overflow: auto;
+}
+
+.box {
+  background: var(--card);
+  width: 90%;
+  max-width: 500px;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 50px;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.total {
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 8px;
+}
+
+.box button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  background: var(--primary);
+  color: white;
+  border-radius: 5px;
+  margin-top: 6px;
+}
+
+.toggle {
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+.admin-panel {
+  background: var(--card);
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 20px;
+  display: none;
+}
+
+.admin-panel h3 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.admin-panel table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-panel th,
+.admin-panel td {
+  border: 1px solid #ccc;
+  padding: 6px;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.admin-panel button {
+  padding: 5px 10px;
+  margin-top: 5px;
+}
+
+@media (max-width: 768px) {
+  nav {
+    position: absolute;
+    top: 65px;
+    right: 0;
+    background: var(--card);
+    flex-direction: column;
+    width: 200px;
+    display: none;
+  }
+
+  nav.active {
+    display: flex;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 10px;
+}
+
+.item span {
+  flex: 1;
+}
+
+.item button {
+  padding: 5px 8px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* botones */
+.item button:nth-child(3) {
+  background: #ccc;
+} /* - */
+.item button:nth-child(4) {
+  background: #6bbf8e;
+  color: white;
+} /* + */
+.item button:nth-child(5) {
+  background: #ff6b6b;
+  color: white;
+} /* x */
+
+/* contenedor botones */
+.box {
+  max-width: 400px;
+}
+.item {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.item-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.item-name {
+  font-weight: bold;
+}
+
+.item-price {
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+.item-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.item-controls button {
+  background: #eee;
+  border: none;
+  padding: 5px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.item-controls .cantidad {
+  min-width: 20px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.item-total {
+  font-weight: bold;
+}
+
+.delete-btn {
+  background: transparent;
+  border: none;
+  color: red;
+  font-size: 16px;
+  cursor: pointer;
+}
+.box {
+  max-width: 420px;
+  border-radius: 12px;
+}
+
+.box h2 {
+  margin-bottom: 15px;
+}
+
+.box input {
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+.summary {
+  margin-top: 15px;
+  padding-top: 10px;
+  border-top: 1px solid #ddd;
+}
+
+.total-final {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+/* ITEM */
+.item {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+}
+
+/* IZQUIERDA */
+.item-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.item-name {
+  font-weight: 600;
+}
+
+.item-unit {
+  font-size: 0.85rem;
+  opacity: 0.6;
+}
+
+/* CENTRO (cantidad) */
+.item-center {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.item-center button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: #eee;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.item-center span {
+  min-width: 20px;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* DERECHA */
+.item-right {
+  font-weight: 600;
+}
+
+/* ELIMINAR */
+.delete {
+  background: none;
+  border: none;
+  color: #ff4d4d;
+  font-size: 16px;
+  cursor: pointer;
+}
+.cart-summary {
+  margin-top: 15px;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+}
+
+.cart-summary div {
+  display: flex;
+  justify-content: space-between;
+  margin: 5px 0;
+}
+
+.cart-summary .total {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+.btn-primary {
+  width: 100%;
+  padding: 12px;
+  background: #6bbf8e;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  width: 100%;
+  padding: 10px;
+  background: #eee;
+  border: none;
+  border-radius: 8px;
+  margin-top: 5px;
+  cursor: pointer;
+}
+#modal {
+  backdrop-filter: blur(3px);
+}
+
+.box {
+  max-width: 420px;
+  border-radius: 16px;
+  padding: 20px;
+}
+.buy-now {
+  width: 100%;
+  margin-top: 5px;
+  padding: 10px;
+  background: black;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.card-slider {
+  display: flex;
+  overflow-x: auto;
+  width: 100%;
+  scroll-snap-type: x mandatory;
+  overflow-x: auto;
+  cursor: grab;
+  scroll-behavior: smooth;
+}
+
+.card-slider-wrapper {
+  overflow: hidden;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+.card-slider img {
+  min-width: 100%;
+  height: 160px;
+  object-fit: cover;
+  flex-shrink: 0;
+  scroll-snap-align: start;
+  user-select: none;
+  pointer-events: none;
+}
+.card-slider::-webkit-scrollbar {
+  display: none;
+}
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.dots span {
+  width: 6px;
+  height: 6px;
+  background: #ccc;
+  border-radius: 50%;
+}
+
+.dots span.active {
+  background: #6bbf8e;
+}
